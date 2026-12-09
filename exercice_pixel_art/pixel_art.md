@@ -65,14 +65,17 @@ function exportImage() {
     ctx.fillRect(0, 0, canvas.width, canvas.height)
 
 
-    pixels.forEach((c, i) => {
-        if (c){
-            ctx.fillStyle = c; ctx.fillRect(i % TAILLE, Math.floor(i / TAILLE), 1, 1)
-        } 
+    le_double_tableau.forEach((row, y) => {
+        row.forEach((color, x) => {
+            if (color && color !== "rgba(0,0,0,0)") {
+                ctx.fillStyle = color
+                ctx.fillRect(x * PIXEL, y * PIXEL, PIXEL, PIXEL)
+            }
+        })
     });
 
     const link = document.createElement("a");
-    link.download = "merlon_personnalise.png";
+    link.download = "mon_image_pixel_art.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
 }
